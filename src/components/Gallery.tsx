@@ -101,7 +101,7 @@ export default function Gallery({ featured = false }: { featured?: boolean }) {
                   <button
                     className="project-image"
                     onClick={(e) => open(p, p.coverIndex, e.currentTarget)}
-                    aria-label={`Open ${p.title} gallery`}
+                    aria-labelledby={`project-${p.id}-open`}
                   >
                     <Image
                       src={cover.src}
@@ -112,15 +112,19 @@ export default function Gallery({ featured = false }: { featured?: boolean }) {
                         featured ? '(max-width: 700px) 90vw, 30vw' : '(max-width: 900px) 90vw, 50vw'
                       }
                     />
-                    <span className="project-photo-tag">
+                    <span className="project-photo-tag" aria-hidden="true">
                       <span />
                       {p.number === 316 ? 'Installation complete' : 'Completed project'}
                     </span>
                     <span className="project-image-footer">
-                      <span>
-                        View project <span aria-hidden="true">↗</span>
+                      <span id={`project-${p.id}-open`}>
+                        View project
+                        <span className="visually-hidden">: {p.title} gallery</span>{' '}
+                        <span aria-hidden="true">↗</span>
                       </span>
-                      <span>{photos.length.toString().padStart(2, '0')} photos</span>
+                      <span aria-hidden="true">
+                        {photos.length.toString().padStart(2, '0')} photos
+                      </span>
                     </span>
                   </button>
                   {!featured && (

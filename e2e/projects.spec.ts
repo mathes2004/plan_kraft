@@ -97,7 +97,7 @@ test('epoxy restoration omits unstated facts and keeps enquiry context', async (
   await page.getByRole('button', { name: /^Epoxy Grout Restoration/ }).click();
   await expect(page.locator('.project-facts')).toHaveCount(0);
   await expect(page.locator('.project-warranty-note')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Open Epoxy grout restoration gallery' }).click();
+  await page.getByRole('button', { name: 'View project: Epoxy grout restoration gallery' }).click();
   const gallery = page.getByRole('dialog');
   await expect(gallery).not.toContainText(/Duration|Warranty|roof coating|undefined/i);
   await expect(gallery).toContainText('Deep cleaning of the tile joints');
@@ -132,7 +132,9 @@ test('project descriptions omit client and address fields', async ({ page }) => 
   const projects = page.locator('#completed-projects');
   await expect(projects).not.toContainText(/Client:|Location:|\broad\b|075 518 3966|074 038 8334/i);
   await expect(projects).toContainText('Batticaloa');
-  await page.getByRole('button', { name: 'Open Sump tank waterbar installation gallery' }).click();
+  await page
+    .getByRole('button', { name: 'View project: Sump tank waterbar installation gallery' })
+    .click();
   await expect(page.getByRole('dialog')).not.toContainText(/Client:|Location:|\broad\b/i);
   await expect(page.getByRole('dialog')).toContainText('Construction joint');
 });
@@ -140,7 +142,7 @@ test('project descriptions omit client and address fields', async ({ page }) => 
 test('homepage features all three real projects', async ({ page }) => {
   await page.goto('./');
   await expect(page.locator('.project-grid-featured .project-card')).toHaveCount(3);
-  await page.getByRole('button', { name: 'Open Bathroom waterproofing gallery' }).click();
+  await page.getByRole('button', { name: 'View project: Bathroom waterproofing gallery' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(
     page.getByRole('dialog').getByRole('heading', { name: 'Bathroom waterproofing', exact: true }),
