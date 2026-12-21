@@ -1,9 +1,21 @@
 /* Plan Kraft — interactive waterproofing villa. */
 const mount = document.getElementById('roof-scene');
-if (mount) boot().catch(() => window.dispatchEvent(new CustomEvent('roof:error')));
+// The static fallback illustration shows until WebGL is ready, so wait until the
+// page has loaded and the main thread is idle before downloading three.js and
+// compiling shaders. This keeps the 3D setup out of the host page's startup.
+const nextTask = () => new Promise(resolve => setTimeout(resolve, 0));
+function whenIdle() {
+  return new Promise(resolve => {
+    const idle = () => (window.requestIdleCallback ? requestIdleCallback(() => resolve(), { timeout: 2500 }) : setTimeout(resolve, 300));
+    if (document.readyState === 'complete') idle();
+    else window.addEventListener('load', idle, { once: true });
+  });
+}
+if (mount) whenIdle().then(boot).catch(() => window.dispatchEvent(new CustomEvent('roof:error')));
 
 async function boot() {
   const [T, kit] = await Promise.all([import('./assets/three.module.min.js'), import('./render-kit.js')]);
+  await nextTask();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const compact = window.matchMedia('(max-width: 700px)').matches;
   const studio = kit.createStudioRenderer(T, mount, {
@@ -481,6 +493,10 @@ async function boot() {
   }, { rootMargin: '100px' });
   observer.observe(mount);
   new ResizeObserver(resize).observe(mount);
+  // Compile shaders without blocking (uses KHR_parallel_shader_compile when available),
+  // then render the first frame in its own task.
+  if (renderer.compileAsync) await renderer.compileAsync(scene, camera);
+  await nextTask();
   mount.appendChild(canvas);
   resize();
   rainFrame(0);
