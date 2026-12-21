@@ -52,7 +52,7 @@ const build = spawnSync(
       NEXT_PUBLIC_BASE_PATH: basePath,
       NEXT_PUBLIC_SITE_URL: origin,
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: '',
-      SITE_INDEXABLE: 'false',
+      SITE_INDEXABLE: process.env.SITE_INDEXABLE === 'true' ? 'true' : 'false',
       PAGES_WORKSPACE_ROOT: root,
     },
   },

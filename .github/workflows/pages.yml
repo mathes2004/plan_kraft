@@ -28,6 +28,8 @@ jobs:
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           PAGES_SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
+          # The live site (www.plankraft.lk) is public: allow search engines to index it.
+          SITE_INDEXABLE: 'true'
       - uses: actions/upload-pages-artifact@v4
         with:
           path: .pages-preview/out
