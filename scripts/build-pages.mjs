@@ -82,6 +82,29 @@ function addSegmentAliases(directory) {
   }
 }
 addSegmentAliases(output);
+
+// Static hosting cannot resize images on request, so write the WebP widths that
+// src/lib/image-loader.ts references for every bundled raster image.
+const sharp = (await import('sharp')).default;
+const imageWidths = [128, 256, 384, 640, 828, 1080, 1200, 1920];
+const mediaDirectory = join(output, '_next/static/media');
+let resizedImages = 0;
+if (existsSync(mediaDirectory)) {
+  for (const name of readdirSync(mediaDirectory)) {
+    if (!/\.(?:jpe?g|png)$/i.test(name)) continue;
+    const source = join(mediaDirectory, name);
+    for (const width of imageWidths) {
+      const target = join(mediaDirectory, name.replace(/\.(?:jpe?g|png)$/i, `.w${width}.webp`));
+      await sharp(source)
+        .rotate()
+        .resize({ width, withoutEnlargement: true })
+        .webp({ quality: 75 })
+        .toFile(target);
+    }
+    resizedImages++;
+  }
+}
+console.log(`Generated ${imageWidths.length} WebP widths for ${resizedImages} images.`);
 writeFileSync(join(stage, 'out/.nojekyll'), '');
 console.log(`\nStatic client preview ready: ${join(stage, 'out')}`);
 console.log(`Publish location: ${origin}${basePath}/ (not yet deployed)`);

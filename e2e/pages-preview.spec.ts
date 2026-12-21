@@ -102,7 +102,7 @@ test('client navigation, gallery photos and reloads work without a server', asyn
   await expect(page.locator('.project-card')).toHaveCount(12);
   await page.reload();
   await expect(page.locator('.project-card')).toHaveCount(12);
-  await page.getByRole('button', { name: 'Open Epoxy grout restoration gallery' }).click();
+  await page.getByRole('button', { name: 'View project: Epoxy grout restoration gallery' }).click();
   const gallery = page.getByRole('dialog');
   await expect(gallery).toBeVisible();
   await expect(gallery.locator('.lightbox-image img')).toHaveAttribute(

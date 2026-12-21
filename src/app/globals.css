@@ -4,7 +4,7 @@
   --lime: #a8c52a;
   --green: #829c19;
   --navy: #003754;
-  --muted: #617b8e;
+  --muted: #566f82;
   --soft: #f6f9fb;
   --line: #dce7ee;
   --white: #fff;
@@ -3112,4 +3112,15 @@ button:enabled:active {
   50% {
     opacity: 0.4;
   }
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
