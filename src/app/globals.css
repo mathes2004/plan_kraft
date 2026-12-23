@@ -806,6 +806,56 @@ button:enabled:active {
   font-size: 15px;
   max-width: 400px;
 }
+.facebook-layout {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 500px);
+  align-items: center;
+  gap: 75px;
+}
+.facebook-layout > div:first-child > p {
+  font-size: 15px;
+  max-width: 400px;
+}
+.facebook-feed {
+  width: 100%;
+  max-width: 500px;
+  justify-self: end;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 18px 45px rgba(9, 31, 54, 0.08);
+}
+.facebook-posts {
+  max-height: 720px;
+  overflow-y: auto;
+}
+.facebook-posts iframe + iframe {
+  border-top: 1px solid var(--line, #e3e9ee);
+}
+.facebook-feed iframe {
+  display: block;
+  border: 0;
+  max-width: 100%;
+}
+.facebook-feed-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: inherit;
+  height: 620px;
+  padding: 24px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .facebook-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .facebook-feed {
+    justify-self: center;
+  }
+}
 .comparison-pending {
   position: relative;
   min-height: 330px;

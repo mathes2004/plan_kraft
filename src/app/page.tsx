@@ -6,6 +6,8 @@ import { homepageServices } from '@/data/services';
 import { company } from '@/data/company';
 import Gallery from '@/components/Gallery';
 import BeforeAfter from '@/components/BeforeAfter';
+import FacebookFeed from '@/components/FacebookFeed';
+import { featuredFacebookPosts } from '@/data/facebook';
 import { homepageComparison } from '@/data/projects';
 import { metadata } from '@/lib/seo';
 import { withBasePath } from '@/lib/paths';
@@ -164,6 +166,31 @@ export default function Home() {
             </Link>
           </div>
           <BeforeAfter pair={homepageComparison} />
+        </div>
+      </section>
+      <section className="section soft" aria-labelledby="facebook-heading">
+        <div className="container facebook-layout">
+          <div>
+            <p className="eyebrow">LATEST UPDATES</p>
+            <h2 id="facebook-heading">
+              Follow our work
+              <br />
+              on Facebook.
+            </h2>
+            <p>
+              Recent projects, site photos and news from the Plan Kraft team, straight from our
+              Facebook page.
+            </p>
+            <a
+              className="text-link"
+              href={company.facebook}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Visit Our Facebook Page ↗
+            </a>
+          </div>
+          <FacebookFeed pageUrl={company.facebook} posts={featuredFacebookPosts} />
         </div>
       </section>
       <section className="section why">
