@@ -2,6 +2,7 @@
 .next/
 out/
 .pages-preview/
+public/facebook/
 .auto-sync/
 *.pem
 *.key

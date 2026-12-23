@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Pick up new Facebook posts every three hours.
+    - cron: '23 */3 * * *'
 
 permissions:
   contents: read
@@ -24,6 +27,13 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
       - run: npm ci
+      - name: Get the latest Facebook posts
+        run: node scripts/fetch-facebook-posts.mjs
+        # If Facebook fails, still deploy code changes (with the embedded timeline),
+        # but stop scheduled and manual runs so the live posts stay as they are.
+        continue-on-error: ${{ github.event_name == 'push' }}
+        env:
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
       - run: npm run build:pages
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}

@@ -1,4 +1,12 @@
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -30,11 +38,16 @@ for (const file of ['package.json', 'package-lock.json', 'tsconfig.json', 'next.
   cpSync(join(root, file), join(stage, file));
 }
 cpSync(join(root, 'public'), join(stage, 'public'), { recursive: true });
+// A static export rejects a dynamic route without pages, so leave out the
+// individual update pages until there are Facebook posts to show.
+const updates = JSON.parse(readFileSync(join(root, 'src/data/facebook-posts.json'), 'utf8'));
+const excludedSources = ['app/api', 'lib/server'];
+if (!updates.length) excludedSources.push('app/updates/[slug]');
 cpSync(join(root, 'src'), join(stage, 'src'), {
   recursive: true,
   filter(source) {
     const path = relative(join(root, 'src'), source).replaceAll('\\', '/');
-    return !['app/api', 'lib/server'].some(
+    return !excludedSources.some(
       (excluded) => path === excluded || path.startsWith(`${excluded}/`),
     );
   },
@@ -84,12 +97,12 @@ function addSegmentAliases(directory) {
 addSegmentAliases(output);
 
 // Static hosting cannot resize images on request, so write the WebP widths that
-// src/lib/image-loader.ts references for every bundled raster image.
+// src/lib/image-loader.ts references for every bundled raster image and Facebook photo.
 const sharp = (await import('sharp')).default;
 const imageWidths = [128, 256, 384, 640, 828, 1080, 1200, 1920];
-const mediaDirectory = join(output, '_next/static/media');
+const mediaDirectories = ['_next/static/media', 'facebook'].map((path) => join(output, path));
 let resizedImages = 0;
-if (existsSync(mediaDirectory)) {
+for (const mediaDirectory of mediaDirectories.filter((path) => existsSync(path))) {
   for (const name of readdirSync(mediaDirectory)) {
     if (!/\.(?:jpe?g|png)$/i.test(name)) continue;
     const source = join(mediaDirectory, name);

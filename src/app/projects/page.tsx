@@ -1,4 +1,7 @@
 import { CallToAction, ScrollCue } from '@/components/ui';
+import Link from 'next/link';
+import UpdateCards from '@/components/UpdateCards';
+import { updates } from '@/data/updates';
 import Gallery from '@/components/Gallery';
 import { metadata } from '@/lib/seo';
 export const generateMetadata = () =>
@@ -47,6 +50,22 @@ export default function Projects() {
           <Gallery />
         </div>
       </section>
+      {updates.length > 0 && (
+        <section className="section soft" aria-labelledby="recent-work">
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">LATEST UPDATES</p>
+                <h2 id="recent-work">Our newest work.</h2>
+              </div>
+              <Link className="text-link" href="/updates">
+                View All Updates ↗
+              </Link>
+            </div>
+            <UpdateCards updates={updates.slice(0, 3)} />
+          </div>
+        </section>
+      )}
       <CallToAction />
     </>
   );

@@ -5,6 +5,7 @@ const routes = [
   '/about',
   '/projects',
   '/work-process',
+  '/updates',
   '/contact',
   '/request-quote',
 ];
@@ -22,7 +23,7 @@ for (const path of routes)
   });
 test('home has the required sections and no process model', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('main>section')).toHaveCount(7);
+  await expect(page.locator('main>section')).toHaveCount(8);
   await expect(page.locator('footer')).toHaveCount(1);
   await expect(page.locator('.process-scene')).toHaveCount(0);
   await expect(page.locator('.service-preview .preview-body h3')).toHaveText([

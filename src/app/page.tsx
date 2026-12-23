@@ -7,6 +7,8 @@ import { company } from '@/data/company';
 import Gallery from '@/components/Gallery';
 import BeforeAfter from '@/components/BeforeAfter';
 import FacebookFeed from '@/components/FacebookFeed';
+import UpdateCards from '@/components/UpdateCards';
+import { updates } from '@/data/updates';
 import { featuredFacebookPosts } from '@/data/facebook';
 import { homepageComparison } from '@/data/projects';
 import { metadata } from '@/lib/seo';
@@ -168,31 +170,48 @@ export default function Home() {
           <BeforeAfter pair={homepageComparison} />
         </div>
       </section>
-      <section className="section soft" aria-labelledby="facebook-heading">
-        <div className="container facebook-layout">
-          <div>
-            <p className="eyebrow">LATEST UPDATES</p>
-            <h2 id="facebook-heading">
-              Follow our work
-              <br />
-              on Facebook.
-            </h2>
-            <p>
-              Recent projects, site photos and news from the Plan Kraft team, straight from our
-              Facebook page.
-            </p>
-            <a
-              className="text-link"
-              href={company.facebook}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              Visit Our Facebook Page ↗
-            </a>
+      {updates.length > 0 ? (
+        <section className="section soft" aria-labelledby="updates-heading">
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">LATEST UPDATES</p>
+                <h2 id="updates-heading">Fresh from the site.</h2>
+              </div>
+              <Link className="text-link" href="/updates">
+                View All Updates ↗
+              </Link>
+            </div>
+            <UpdateCards updates={updates.slice(0, 3)} />
           </div>
-          <FacebookFeed pageUrl={company.facebook} posts={featuredFacebookPosts} />
-        </div>
-      </section>
+        </section>
+      ) : (
+        <section className="section soft" aria-labelledby="facebook-heading">
+          <div className="container facebook-layout">
+            <div>
+              <p className="eyebrow">LATEST UPDATES</p>
+              <h2 id="facebook-heading">
+                Follow our work
+                <br />
+                on Facebook.
+              </h2>
+              <p>
+                Recent projects, site photos and news from the Plan Kraft team, straight from our
+                Facebook page.
+              </p>
+              <a
+                className="text-link"
+                href={company.facebook}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Visit Our Facebook Page ↗
+              </a>
+            </div>
+            <FacebookFeed pageUrl={company.facebook} posts={featuredFacebookPosts} />
+          </div>
+        </section>
+      )}
       <section className="section why">
         <div className="container why-grid">
           <div>

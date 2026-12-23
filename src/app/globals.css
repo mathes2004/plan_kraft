@@ -806,6 +806,88 @@ button:enabled:active {
   font-size: 15px;
   max-width: 400px;
 }
+.update-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 26px;
+}
+.update-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.update-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--line);
+}
+.update-photo img {
+  object-fit: cover;
+}
+.update-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px;
+}
+.update-copy time {
+  color: var(--muted);
+  font-size: 12px;
+}
+.update-copy h2,
+.update-copy h3 {
+  margin: 8px 0 10px;
+  font-size: 20px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+/* The whole card opens the post. */
+.update-copy a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.update-copy p {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.update-more {
+  margin-top: auto;
+  color: var(--deep-blue);
+  font-size: 13px;
+  font-weight: 700;
+}
+.update-article header {
+  max-width: 900px;
+  margin-top: 36px;
+}
+.update-article h1 {
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.update-body {
+  max-width: 720px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.update-photos {
+  margin-top: 40px;
+  columns: 2 320px;
+  column-gap: 20px;
+}
+.update-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  break-inside: avoid;
+}
 .facebook-layout {
   display: grid;
   grid-template-columns: 1fr minmax(0, 500px);

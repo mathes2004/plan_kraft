@@ -20,6 +20,7 @@ export const navigation = [
   ['/services', 'Our Services'],
   ['/about', 'About Us'],
   ['/projects', 'Our Projects'],
+  ['/updates', 'Updates'],
   ['/work-process', 'Work Process'],
   ['/contact', 'Contact Us'],
   ['/request-quote', 'Request a Quote'],

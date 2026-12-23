@@ -61,6 +61,21 @@ Forminit stores submissions in its dashboard. Its default retention and availabl
 
 `/api/quote` and `src/lib/server/quote.ts` remain available only in a normal Next.js server build. The current form does not call them. Their Resend/Redis/Turnstile environment settings in `.env.example` are optional legacy configuration, unrelated to Forminit. The Pages build excludes this server code. Never commit credentials.
 
+## Facebook updates
+
+The homepage, `/projects` and `/updates` show the company Facebook Page's posts as website articles. Every three hours, and on every push, `.github/workflows/pages.yml` runs `scripts/fetch-facebook-posts.mjs`, which copies the latest 30 posts with text and up to 8 photos each into the build. New Facebook posts therefore appear without editing code. Project numbers such as "Project No: 350" are removed from the text; numbers inside photos are not.
+
+This needs a repository secret named `FACEBOOK_PAGE_TOKEN`. Until it exists, the site shows Facebook's embedded timeline. To create it, signed in to Facebook as someone who manages the Page:
+
+1. At [developers.facebook.com/apps](https://developers.facebook.com/apps), create an app of the Business type.
+2. In the [Graph API Explorer](https://developers.facebook.com/tools/explorer), choose the app, add the permissions `pages_show_list`, `pages_read_engagement` and `pages_read_user_content`, then generate a User token and allow access to the Page.
+3. Open that token in the [Access Token Debugger](https://developers.facebook.com/tools/debug/accesstoken) and choose **Extend Access Token**.
+4. Paste the extended token into the Graph API Explorer, request `me/accounts`, and copy the `access_token` listed for the Page. A Page token made from an extended token has no expiry date.
+5. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret**, name it `FACEBOOK_PAGE_TOKEN` and paste the Page token. Never commit it or share it in a message.
+6. Open **Actions → Deploy client preview to GitHub Pages → Run workflow**.
+
+Facebook cancels the token if that person changes their password, removes the app or loses their role on the Page. Scheduled runs then fail and the published posts stay as they were; repeat steps 2 to 5. A push during that time publishes the embedded timeline instead. GitHub also pauses scheduled runs in public repositories after 60 days without repository activity; re-enable the workflow in the Actions tab.
+
 ## GitHub Pages preview
 
 Target repository: https://github.com/mathes2004/plan_kraft. Put the application files at the repository root, including `package.json`, `src/`, `public/`, `scripts/` and `.github/`.
