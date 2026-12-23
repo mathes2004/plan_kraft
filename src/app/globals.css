@@ -825,6 +825,13 @@ button:enabled:active {
   background: #fff;
   box-shadow: 0 18px 45px rgba(9, 31, 54, 0.08);
 }
+.facebook-posts {
+  max-height: 720px;
+  overflow-y: auto;
+}
+.facebook-posts iframe + iframe {
+  border-top: 1px solid var(--line, #e3e9ee);
+}
 .facebook-feed iframe {
   display: block;
   border: 0;

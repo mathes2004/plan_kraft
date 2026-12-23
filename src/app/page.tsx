@@ -7,6 +7,7 @@ import { company } from '@/data/company';
 import Gallery from '@/components/Gallery';
 import BeforeAfter from '@/components/BeforeAfter';
 import FacebookFeed from '@/components/FacebookFeed';
+import { featuredFacebookPosts } from '@/data/facebook';
 import { homepageComparison } from '@/data/projects';
 import { metadata } from '@/lib/seo';
 import { withBasePath } from '@/lib/paths';
@@ -189,7 +190,7 @@ export default function Home() {
               Visit Our Facebook Page ↗
             </a>
           </div>
-          <FacebookFeed pageUrl={company.facebook} />
+          <FacebookFeed pageUrl={company.facebook} posts={featuredFacebookPosts} />
         </div>
       </section>
       <section className="section why">
